@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME | Linktree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #00ff00;
+            background: #000;
+        }
+
+        /* HACKER MATRIX BACKGROUND */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .matrix-line {
+            position: absolute;
+            color: #00ff00;
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            white-space: nowrap;
+            animation: matrix-fall linear infinite;
+        }
+
+        @keyframes matrix-fall {
+            0% {
+                transform: translateY(-100vh) rotateX(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotateX(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Profile Header */
+        .profile-header {
+            text-align: center;
+            padding: 50px 20px 30px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #00ff00;
+            border-radius: 20px;
+            margin: 20px 20px 40px;
+            box-shadow: 0 0 30px rgba(0,255,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid #00ff00;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #000;
+            box-shadow: 0 0 25px rgba(0,255,0,0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(0,255,0,0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(0,255,0,0.9); }
+        }
+
+        .profile-name {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #00ff00;
+            text-shadow: 0 0 15px #00ff00;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .profile-bio {
+            font-size: 1.1rem;
+            color: #00cc00;
+            font-weight: 400;
+            text-shadow: 0 0 10px rgba(0,255,0,0.5);
+        }
+
+        /* SINGLE WA GROUP LINK - HEIGHT REDUCED + ICON LEFT */
+        .links-container {
+            max-width: 450px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .wa-link-item {
+            display: flex;
+            align-items: center;
+            background: rgba(0,255,0,0.15);
+            border: 2px solid #00ff00;
+            border-radius: 15px;
+            padding: 16px 25px; /* HEIGHT REDUCED */
+            text-decoration: none;
+            color: #00ff00;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,255,0,0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            gap: 18px;
+            height: 70px; /* FIXED HEIGHT */
+        }
+
+        .wa-link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,255,0,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .wa-link-item:hover::before {
+            left: 100%;
+        }
+
+        .wa-link-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0,255,0,0.5);
+            border-color: #00cc00;
+        }
+
+        .wa-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.6);
+        }
+
+        .wa-text {
+            flex: 1;
+        }
+
+        .wa-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+            text-shadow: 0 0 8px rgba(0,255,0,0.8);
+        }
+
+        .wa-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* BOX POPUP - FULL BOX STYLE */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.6s ease;
+        }
+
+        .popup.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-box {
+            background: rgba(0,255,0,0.1);
+            border: 3px solid #00ff00;
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 0 60px rgba(0,255,0,0.6);
+            transform: scale(0.3) rotateY(-180deg);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .popup.active .popup-box {
+            transform: scale(1) rotateY(0deg);
+        }
+
+        .popup-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            color: #00ff00;
+            text-shadow: 0 0 25px #00ff00;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 4px;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        .popup-subtitle {
+            font-size: 1.3rem;
+            color: #00cc00;
+            font-weight: 400;
+            text-shadow: 0 0 15px rgba(0,255,0,0.7);
+            margin-bottom: 10px;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: #00ff00;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #00ff00;
+            backdrop-filter: blur(10px);
+        }
+
+        .close-popup:hover {
+            background: rgba(0,255,0,0.2);
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 0 20px #00ff00;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .wa-link-item {
+                height: 65px;
+                padding: 14px 22px;
+            }
+            
+            .wa-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.4rem;
+            }
+            
+            .popup-box {
+                padding: 40px 25px;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MATRIX HACKER BACKGROUND -->
+    <canvas class="matrix-bg" id="matrix"></canvas>
+
+    <!-- Welcome Popup BOX -->
+    <div class="popup" id="popup">
+        <div class="popup-box">
+            <div class="close-popup" id="closePopup">×</div>
+            <div class="popup-title">WELCOME BRO</div>
+            <div class="popup-subtitle">Access Granted</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="profile-header fade-in">
+        <div class="profile-pic">
+            <i class="fas fa-fire"></i>
+        </div>
+        <div class="profile-name">WELCOME</div>
+        <div class="profile-bio">masuk,cari musuh keras 🔥</div>
+    </div>
+
+    <!-- ONLY WA GROUP LINK - ICON LEFT + HEIGHT REDUCED -->
+    <div class="links-container">
+        <a href="https://chat.whatsapp.com/IhJNxwkskMKANtTIM4r1SN?mode=gi_t" class="wa-link-item fade-in" style="animation-delay: 0.3s;" target="_blank">
+            <div class="wa-icon">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="wa-text">
+                <div class="wa-title">GRUP WA MUSUH KERAS</div>
+                <div class="wa-desc">Join cari musuh 👊</div>
+            </div>
+        </a>
+    </div>
+
+    <script>
+        // MATRIX HACKER BACKGROUND
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff00';
+            ctx.font = `${fontSize}px Orbitron, monospace`;
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 50);
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Popup Logic
+        const popup = document.getElementById('popup');
+        const closePopup = document.getElementById('closePopup');
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                popup.classList.add('active');
+            }, 500);
+        });
+
+        function closePopupHandler() {
+            popup.classList.remove('active');
+            setTimeout(() => {
+                fadeElements.forEach((el, index) => {
+                    setTimeout(() => el.classList.add('show'), index * 200);
+                });
+            }, 400);
+        }
+
+        closePopup.addEventListener('click', closePopupHandler);
+        popup.addEventListener('click', (e) => {
+            if (e.target === popup) closePopupHandler();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePopupHandler();
+        });
+    </script>
+</body>
+</html>
